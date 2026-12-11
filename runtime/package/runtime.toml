@@ -22,8 +22,11 @@ args = []
 detect_manifest = "detect.toml"
 prompt_arg = true
 # The supported release range below is `[min, below)`; the range contains the
-# release locked in `compat/RELEASE` (`min` is at most the lock).
-version_probe = { parser = "semver-v1", args = ["--version"], min = "0.1.0", below = "0.2.0" }
+# release locked in `compat/RELEASE` (`min` is at most the lock). `below` is
+# the next major release of `min`, never the next minor, and it is always
+# declared: an omitted `below` would admit a new upstream major without a
+# package release reviewing it. Keep the rule when you move `min`.
+version_probe = { parser = "semver-v1", args = ["--version"], min = "0.1.0", below = "1.0.0" }
 
 [input]
 bracketed_paste = false

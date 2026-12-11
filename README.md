@@ -29,7 +29,10 @@ archive install with no placeholders.
 
 ## Variants
 
-- `runtime/` is a runtime package skeleton: a descriptor (`package/runtime.toml`)
+- `runtime/` is a runtime package skeleton whose `version_probe` range runs
+  to the next major release of its `min` (`below` declared, never the next
+  minor, never omitted), as every official plugin declares it: a descriptor
+  (`package/runtime.toml`)
   and a detection manifest (`package/detect.toml`) in the shape of the core
   test fixture, an upstream lock (`compat/RELEASE`), an upstream install
   (`scripts/install-upstream.sh`), one example screen corpus
