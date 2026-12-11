@@ -30,7 +30,10 @@ archive install with no placeholders.
 ## Variants
 
 - `runtime/` is a runtime package skeleton: a descriptor (`package/runtime.toml`)
-  and a detection manifest (`package/detect.toml`) in the shape of the core
+  whose `version_probe` range runs to the next major release of its `min`
+  (`below` declared, never the next minor, never omitted), as every
+  official plugin declares it, a detection manifest (`package/detect.toml`)
+  in the shape of the core
   test fixture, an upstream lock (`compat/RELEASE`), an upstream install
   (`scripts/install-upstream.sh`), one example screen corpus
   (`corpus/cases.toml`), the index claim (`.pohunek-plugin/index-claim`) and

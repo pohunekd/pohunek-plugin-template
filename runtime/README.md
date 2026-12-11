@@ -19,6 +19,16 @@ with one copy-paste command for the current release:
 pohunek plugin install pohunek.runtime.example
 ```
 
+## Supported upstream range
+
+The descriptor's `version_probe` range is `[min, below)`, and it contains
+the upstream release pinned in `compat/RELEASE`. `below` is the next major
+release of `min`, never the next minor, and it is always declared: every
+future minor and patch of the same major is admitted, while a new upstream
+major is admitted only by a package release that widens the range on
+purpose. When you move `min` to a newer upstream, move `below` to that
+release's next major in the same change.
+
 ## Local checks
 
 Run these from the repository root (a checkout of the core tag under
